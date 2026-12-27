@@ -9,6 +9,7 @@ import threading
 import traceback
 import sqlite3
 import hashlib
+import secrets
 from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any, Tuple
 
@@ -105,7 +106,7 @@ except ImportError:
     except ImportError:
         FITZ_AVAILABLE = False
 
-SECRET_KEY = "bharat-vault-secure-token-secret-key-2026"
+SECRET_KEY = os.getenv("SECRET_KEY", secrets.token_urlsafe(32))
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7
 UPLOAD_DIR = "uploads"
